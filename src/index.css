@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-lotto-bg: #180435;
+  --color-lotto-bg-card: #1a0b3b;
+  --color-lotto-purple: #2d1b69;
+  --color-lotto-purple-light: #4a2d8a;
+  --color-lotto-lavender: #d1b3ff;
+  --color-lotto-gold: #f5c542;
+  --color-lotto-gold-border: #c5a059;
+  --color-lotto-orange: #f0a524;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-black text-white font-sans;
+  }
+}
+
+@layer utilities {
+  .lotto-card {
+    @apply rounded-[20px] border border-[#4a2d8a]/50 bg-[#1a0b3b]/70;
+  }
+
+  .section-title {
+    @apply text-[17px] font-semibold tracking-[0.01em] text-lotto-lavender;
+    text-shadow: 0 0 24px rgba(209, 179, 255, 0.45);
+  }
+
+  .page-title {
+    @apply px-4 pb-5 pt-3 text-center text-[24px] font-semibold leading-tight text-lotto-lavender;
+  }
+
+  .page-title-light {
+    @apply px-4 pb-5 pt-3 text-center text-[24px] font-semibold leading-tight text-white;
+  }
+
+  .btn-primary {
+    @apply rounded-full border border-lotto-gold-border bg-gradient-to-r from-[#7b2ff7] via-[#6b2fa0] to-[#5a3dca] py-[14px] text-[15px] font-semibold text-white shadow-[0_4px_20px_rgba(123,47,247,0.35)] transition-transform active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply rounded-full border border-lotto-gold-border bg-gradient-to-r from-[#9333ea] via-[#b122e5] to-[#7b2ff7] py-[14px] text-[15px] font-semibold text-white shadow-[0_4px_20px_rgba(177,34,229,0.35)] transition-transform active:scale-[0.98];
+  }
+
+  .btn-cta {
+    @apply rounded-full border border-[#e879f9]/40 bg-gradient-to-r from-[#8e2de2] via-[#a855f7] to-[#ec4899] py-[14px] text-[15px] font-bold text-white shadow-[0_4px_24px_rgba(236,72,153,0.35)] transition-transform active:scale-[0.98];
+  }
+
+  .jackpot-title {
+    text-shadow:
+      0 1px 0 #9ca3af,
+      0 2px 0 #6b7280,
+      0 3px 0 #4b5563,
+      0 5px 10px rgba(0, 0, 0, 0.55);
+  }
+
+  .jackpot-title-gold {
+    background: linear-gradient(180deg, #fff5c2 0%, #ffd700 25%, #f5a623 55%, #e85d04 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 0 #8b4513) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+  }
+
+  .jackpot-amount {
+    background: linear-gradient(180deg, #fff5a0 0%, #ffe566 20%, #f5a623 50%, #e85d04 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 2px rgba(139, 69, 19, 0.6)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+  }
+
+  .hero-jackpot-title {
+    color: #fff;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 48%, #d7d7df 62%, #8c8c99 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 0 #6b6b78) drop-shadow(0 5px 3px rgba(10, 2, 25, 0.8));
+  }
+
+  .hero-jackpot-amount {
+    color: #ffd51e;
+    background: linear-gradient(180deg, #fff8a0 0%, #ffd51e 32%, #ff8a00 68%, #ffcf13 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 2px #b51609;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 2px 0 #ff3b00) drop-shadow(0 5px 0 #790900) drop-shadow(0 8px 7px rgba(25, 0, 10, 0.75));
+  }
+
+  .result-title-top {
+    color: #fff;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 52%, #d7d7df 70%, #8d8d98 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.75);
+    filter: drop-shadow(0 3px 0 #777782) drop-shadow(0 7px 3px rgba(20, 8, 30, 0.55));
+  }
+
+  .result-title-gold {
+    color: #ffd51e;
+    background: linear-gradient(180deg, #fff6a3 0%, #ffd51e 28%, #ff8a00 65%, #ffcf13 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 2px #bd1608;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 2px 0 #ff3900) drop-shadow(0 6px 0 #780800) drop-shadow(0 9px 6px rgba(35, 0, 4, 0.65));
+  }
+
+  .win-amount {
+    @apply font-bold text-[#e9d5ff];
+    text-shadow: 0 2px 12px rgba(209, 179, 255, 0.35);
+  }
+
+  .win-page-bg {
+    background-color: #ffc107;
+    background-image:
+      repeating-conic-gradient(
+        from -4deg at 50% 42%,
+        rgba(255, 235, 120, 0.95) 0deg 12deg,
+        rgba(255, 193, 7, 0.85) 12deg 24deg
+      ),
+      radial-gradient(ellipse 120% 80% at 50% 42%, #fff176 0%, #ffd54f 35%, #ffb300 70%, #ff8f00 100%);
+  }
+
+  .avatar-ring-gold {
+    box-shadow: 0 0 0 2px #f5c542, 0 0 16px rgba(245, 197, 66, 0.45);
+  }
+
+  .avatar-ring-green {
+    box-shadow: 0 0 0 2px #28c76f, 0 0 14px rgba(40, 199, 111, 0.4);
+  }
+
+  .avatar-ring-red {
+    box-shadow: 0 0 0 2px #ef4444, 0 0 14px rgba(239, 68, 68, 0.4);
+  }
+
+  .avatar-ring-purple {
+    box-shadow: 0 0 0 2px #a855f7, 0 0 14px rgba(168, 85, 247, 0.4);
+  }
+}
