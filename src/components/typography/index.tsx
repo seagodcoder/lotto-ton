@@ -28,12 +28,13 @@ export function PageTitle({
 }
 
 interface SectionTitleProps extends ComponentPropsWithoutRef<'h2'> {
+  as?: 'h1' | 'h2'
   size?: 'default' | 'large'
 }
 
-export function SectionTitle({ className, size = 'default', ...props }: SectionTitleProps) {
+export function SectionTitle({ as: Heading = 'h2', className, size = 'default', ...props }: SectionTitleProps) {
   return (
-    <h2
+    <Heading
       className={cn(
         'bg-gradient-to-b from-white to-[#A96FFF] bg-clip-text text-center font-medium text-transparent drop-shadow-[0_0_8px_rgba(218,140,245,0.65)]',
         size === 'large' ? 'text-[28px] leading-[36px]' : 'text-[24px] leading-[31px]',

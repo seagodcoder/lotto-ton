@@ -75,7 +75,7 @@ function NavBarBackground() {
 
 export function BottomNav() {
   return (
-    <nav className="fixed bottom-0 left-1/2 z-50 w-full max-w-[430px] -translate-x-1/2">
+    <nav aria-label="Основная навигация" className="fixed bottom-0 left-1/2 z-50 w-full max-w-[430px] -translate-x-1/2">
       <div className="relative mx-auto h-[92px] max-w-[430px]">
         <NavBarBackground />
 

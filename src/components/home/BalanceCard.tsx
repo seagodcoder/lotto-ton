@@ -12,7 +12,7 @@ export function BalanceCard() {
         </div>
         <div className="flex items-baseline gap-2">
           <span className="text-[15px] font-semibold text-white">410 TON</span>
-          <span className="text-[13px] text-white/35">120 LTT</span>
+          <span className="text-[13px] text-white/60">120 LTT</span>
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import autoDialImg from '@/assets/auto-dial.png'
 import timecountIcon from '@/assets/icons/timecount-icon.svg'
 import trashIcon from '@/assets/icons/trash-icon.svg'
@@ -53,9 +53,17 @@ export function BetPage() {
     setSelected([])
   }
 
+  function handleTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    event.preventDefault()
+    const nextTab: Tab = event.key === 'ArrowRight' ? 'multi' : 'select'
+    setActiveTab(nextTab)
+    document.getElementById(`${nextTab === 'select' ? 'number-selection' : 'multi-bet'}-tab`)?.focus()
+  }
+
   return (
     <div className="pb-8">
-      <SectionTitle size="large" className="pt-7">Тираж 1393318</SectionTitle>
+      <SectionTitle as="h1" size="large" className="pt-7">Тираж 1393318</SectionTitle>
 
       <div className="mt-3 flex flex-col items-center">
         <div className="flex items-center gap-1.5">
@@ -68,27 +76,42 @@ export function BetPage() {
       </div>
 
       <GradientBackground className="mx-4 mt-8 px-6 pb-5 pt-6">
-        <div className="flex border-b border-[#4a2d8a]/35">
+        <div
+          className="flex border-b border-[#4a2d8a]/35"
+          role="tablist"
+          aria-label="Тип ставки"
+          onKeyDown={handleTabKeyDown}
+        >
           <Button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'select'}
+            aria-controls="number-selection-panel"
+            id="number-selection-tab"
+            tabIndex={activeTab === 'select' ? 0 : -1}
             onClick={() => setActiveTab('select')}
             className={cn(
               'flex-1 pb-1.5 text-[11px] transition-colors',
               activeTab === 'select'
                 ? 'border-b-2 border-white font-medium text-white'
-                : 'text-white/35',
+                : 'text-white/60',
             )}
           >
             Выбор чисел
           </Button>
           <Button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'multi'}
+            aria-controls="multi-bet-panel"
+            id="multi-bet-tab"
+            tabIndex={activeTab === 'multi' ? 0 : -1}
             onClick={() => setActiveTab('multi')}
             className={cn(
               'flex-1 pb-1.5 text-[11px] transition-colors',
               activeTab === 'multi'
                 ? 'border-b-2 border-white font-medium text-white'
-                : 'text-white/35',
+                : 'text-white/60',
             )}
           >
             Мультиставка
@@ -96,7 +119,7 @@ export function BetPage() {
         </div>
 
         {activeTab === 'select' ? (
-          <>
+          <div id="number-selection-panel" role="tabpanel" aria-labelledby="number-selection-tab">
             <p className="mt-7 text-center text-[16px] text-[#d878ee]">
               Выберите {SELECT_COUNT} числа
             </p>
@@ -119,6 +142,8 @@ export function BetPage() {
                     key={num}
                     onClick={() => toggleNumber(num)}
                     selected={isSelected}
+                    aria-label={`Число ${num}`}
+                    aria-pressed={isSelected}
                   >
                     {num}
                   </SelectableNumberButton>
@@ -160,9 +185,9 @@ export function BetPage() {
               <img src={addCircleIcon} alt="" className="h-5 w-5" draggable={false} />
               Добавить
             </GradientButton>
-          </>
+          </div>
         ) : (
-          <div className="py-10 text-center text-[14px] text-lotto-lavender/55">
+          <div id="multi-bet-panel" role="tabpanel" aria-labelledby="multi-bet-tab" className="py-10 text-center text-[14px] text-lotto-lavender/70">
             Мультиставка — скоро
           </div>
         )}

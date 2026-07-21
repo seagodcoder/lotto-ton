@@ -20,7 +20,7 @@ export function Layout({ children }: LayoutProps) {
       )}
     >
       <Header />
-      <main className="flex-1 overflow-x-hidden pb-[92px]">
+      <main id="main-content" className="flex-1 overflow-x-hidden pb-[92px]" tabIndex={-1}>
         {children}
       </main>
       <BottomNav />

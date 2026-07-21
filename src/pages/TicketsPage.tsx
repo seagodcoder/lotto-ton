@@ -60,16 +60,16 @@ function TicketCard({ ticket }: { ticket: Ticket }) {
           <span className="text-[10px] leading-none">{config.emoji}</span>
           {config.label}
         </span>
-        <span className="pt-1 text-[10px] tracking-wide text-white/20">{ticket.id}</span>
+        <span className="pt-1 text-[10px] tracking-wide text-white/55">{ticket.id}</span>
       </div>
 
       <div className="mt-4 flex items-end justify-between gap-4">
         <p className="text-[11px]">
-          <span className="text-white/15">Цена билета&nbsp; </span>
+          <span className="text-white/55">Цена билета&nbsp; </span>
           <span className="font-medium text-white">{ticket.price}</span>
         </p>
         <p className="text-right text-[11px]">
-          <span className="text-white/15">Тип лотереи&nbsp; </span>
+          <span className="text-white/55">Тип лотереи&nbsp; </span>
           <span className="font-medium text-white">{ticket.type}</span>
         </p>
       </div>
@@ -80,7 +80,7 @@ function TicketCard({ ticket }: { ticket: Ticket }) {
 export function TicketsPage() {
   return (
     <div className="pb-8">
-      <SectionTitle className="pb-7 pt-7">Мои билеты</SectionTitle>
+      <SectionTitle as="h1" className="pb-7 pt-7">Мои билеты</SectionTitle>
 
       <div className="flex flex-col gap-2 px-4">
         {tickets.map((ticket, index) => (

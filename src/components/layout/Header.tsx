@@ -19,7 +19,7 @@ export function Header() {
 
         <button
           type="button"
-          aria-label="Community"
+          aria-label="Сообщество"
           className="flex h-[32px] w-[48px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(90deg,#C89100_0%,#FFE090_50%,#C89100_100%)] p-[2px] shadow-[0_2px_8px_rgba(86,25,145,0.55)]"
         >
           <span className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-b from-[#9327FF] to-[#160A5A] shadow-[inset_0_1px_2px_rgba(255,255,255,0.25)]">

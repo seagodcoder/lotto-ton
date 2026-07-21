@@ -9,10 +9,13 @@ import { BetPage } from '@/pages/BetPage'
 import { JackpotPage } from '@/pages/JackpotPage'
 import { WinPage } from '@/pages/WinPage'
 import { RoutersPage } from '@/pages/RoutersPage'
+import { NotFoundPage } from '@/pages/NotFoundPage'
+import { RouteEffects } from '@/components/layout/RouteEffects'
 
 function App() {
   return (
     <BrowserRouter>
+      <RouteEffects />
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -24,6 +27,7 @@ function App() {
           <Route path="/jackpot" element={<JackpotPage />} />
           <Route path="/win" element={<WinPage />} />
           <Route path="/routers" element={<RoutersPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Layout>
     </BrowserRouter>

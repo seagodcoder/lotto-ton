@@ -35,14 +35,14 @@ export function PrizeResult({ variant }: PrizeResultProps) {
         borderColor="gold"
         className="relative h-[294px] w-full px-6 text-center shadow-[0_14px_30px_rgba(64,32,0,0.45)]"
       >
-        <p
+        <h1
           className={cn(
             'result-title-top pointer-events-none absolute left-1/2 top-[-20px] z-20 -translate-x-1/2 whitespace-nowrap font-black leading-none',
             config.eyebrowClassName,
           )}
         >
           {config.eyebrow}
-        </p>
+        </h1>
         <p
           className={cn(
             'result-title-gold pointer-events-none absolute left-1/2 top-[27px] z-30 -translate-x-1/2 whitespace-nowrap font-black leading-none',

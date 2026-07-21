@@ -100,6 +100,8 @@ function ArcText({ card, position }: { card: JackpotCard; position: 'top' | 'bot
 function JackpotSlide({ card }: { card: JackpotCard }) {
   return (
     <article
+      aria-label={`${card.frequency} лотерея, джекпот ${card.amount}`}
+      aria-roledescription="слайд"
       className="relative mt-8 h-[448px] w-[calc(100vw-32px)] max-w-[288px] shrink-0 snap-center rounded-[16px] border border-white/20 px-6 pb-6 pt-[256px] shadow-[0_14px_28px_rgba(0,0,0,0.25)]"
       style={{ background: card.cardBackground }}
     >
@@ -159,6 +161,7 @@ export function JackpotCards() {
         className="flex justify-center px-4 pb-1"
         onTouchStart={(event) => { touchStartX.current = event.touches[0].clientX }}
         onTouchEnd={(event) => finishSwipe(event.changedTouches[0].clientX)}
+        onTouchCancel={() => { touchStartX.current = null }}
       >
         <JackpotSlide key={jackpotCards[activeSlide].id} card={jackpotCards[activeSlide]} />
       </div>
@@ -175,6 +178,9 @@ export function JackpotCards() {
           />
         ))}
       </div>
+      <p className="sr-only" role="status" aria-live="polite">
+        Джекпот {activeSlide + 1} из {jackpotCards.length}: {jackpotCards[activeSlide].frequency}, {jackpotCards[activeSlide].amount}
+      </p>
     </section>
   )
 }

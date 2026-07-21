@@ -18,7 +18,32 @@
   }
 
   body {
-    @apply bg-black text-white font-sans;
+    @apply min-w-[320px] bg-black text-white font-sans;
+  }
+
+  button,
+  a,
+  input {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5c542];
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 

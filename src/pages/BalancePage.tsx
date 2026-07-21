@@ -9,7 +9,7 @@ const steps = [
   },
   {
     title: 'Введите сумму пополнения',
-    text: 'Введите сумму, на которую вы хотите пополнить баланс. Обратите внимание, что минимальная сумма пополнения составляет XXX TON или YY LTT.',
+    text: 'Введите сумму, на которую хотите пополнить баланс. Минимальная сумма зависит от выбранного способа оплаты и отображается перед подтверждением.',
   },
   {
     title: 'Нажмите «Пополнить баланс»',
@@ -34,7 +34,7 @@ const transactions = [
 export function BalancePage() {
   return (
     <div className="pb-8">
-      <SectionTitle className="pb-8 pt-5">Пополнение баланса</SectionTitle>
+      <SectionTitle as="h1" className="pb-8 pt-5">Пополнение баланса</SectionTitle>
 
       <div className="mx-4 rounded-[24px] border-[1px] border-white/20 bg-gradient-to-r from-[#9327FF] to-[#160A5A] p-5 shadow-[0_2px_16px_0_rgba(253,154,255,0.45)]">
         <p className="text-[14px] text-white">Текущий баланс</p>
@@ -51,7 +51,7 @@ export function BalancePage() {
       <GradientBackground className="mx-4 mt-8 px-3 py-5 text-center">
         <p className="text-[14px] text-white">Мой TON кошелёк</p>
         <p className="mt-2 break-all text-[14px] leading-none text-[#df91eb]">
-          0x1234abcd5678efgh9123ijklmnop4567
+          UQDemoWalletAddressForPreviewOnly
         </p>
       </GradientBackground>
 
@@ -70,7 +70,7 @@ export function BalancePage() {
               <p className="text-[16px] font-medium leading-snug text-white/80">
                 <span className="text-[#d577f0]">{index + 1}.</span> {step.title}
               </p>
-              <p className="mt-1.5 text-[12px] leading-[17px] text-white/20">{step.text}</p>
+              <p className="mt-1.5 text-[12px] leading-[17px] text-white/60">{step.text}</p>
             </li>
           ))}
         </ol>
@@ -98,7 +98,7 @@ export function BalancePage() {
               <div key={`${tx.date}-${tx.time}`} className="grid grid-cols-[1.2fr_0.8fr_1fr] items-center gap-2 px-1">
                 <div>
                   <p className="text-[11px] text-white">{tx.date}</p>
-                  <p className="mt-0.5 text-[8px] text-white/20">{tx.time}</p>
+                  <p className="mt-0.5 text-[10px] text-white/55">{tx.time}</p>
                 </div>
                 <span className="text-center text-[11px] font-medium text-white">{tx.amount}</span>
                 <div className="flex justify-end">
@@ -110,7 +110,7 @@ export function BalancePage() {
             ))}
           </div>
 
-          <Button className="mt-4 flex w-full items-center justify-center gap-1 py-1 text-[11px] text-white/15 transition-colors active:text-white/40">
+          <Button className="mt-4 flex w-full items-center justify-center gap-1 py-2 text-[11px] text-white/60 transition-colors active:text-white">
             Показать больше
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />

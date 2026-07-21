@@ -27,7 +27,7 @@ const faqItems = [
 export function FaqSection() {
   return (
     <section className="px-4 pb-8 pt-1">
-      <SectionTitle className="mb-7">FaQ</SectionTitle>
+      <SectionTitle className="mb-7">FAQ</SectionTitle>
 
       <GradientBackground className="overflow-hidden px-6 pb-6">
         <p className="flex h-[70px] items-start justify-center border-b border-white/10 pt-[26px] text-[11px] leading-none text-[#dc8cf5]/80">
