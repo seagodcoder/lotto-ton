@@ -79,6 +79,8 @@ src/
 
 Public static assets live in `public/`. Build and lint configuration is kept in the repository root.
 
+<!-- hash:39264b985e3d6ba6c596910634d58f5c6ce06e5c -->
+
 ## Development notes
 
 - Use the `@/` alias for imports from `src/`.
